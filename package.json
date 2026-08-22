@@ -1,0 +1,13 @@
+{
+  "name": "genz-coded",
+  "version": "1.0.0",
+  "description": "GenZ Coded - Coded for Your Ambition",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenZ Coded – Coded for Your Ambition</title>
+  <meta name="description"
+    content="GenZ Coded is the ultimate Super App for students – AI Career Roadmaps, One-Shot Learning, Smart Practice, P2P Marketplace, Gig Hub, and Community Mentorship. All in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="inapp_modules.css" />
+  <link rel="stylesheet" href="vartalaap.css" />
+  <link rel="stylesheet" href="inapp_junction.css" />
+  <style>
+    /* =============================================
+     DOCTOR ROADMAP MODULE – Scoped Styles
+  ============================================= */
+    #doctor-roadmap {
+      --dr-teal: #20C9A6;
+      --dr-yellow: #F5C842;
+      --dr-red: #FF5C5C;
+      --dr-purple: #A78BFA;
+      --dr-blue: #3B82F6;
+    }
+
+    .dr-module-header {
+      text-align: center;
+      padding: 20px 24px 10px;
+    }
+
+    .dr-badge-pill {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 100px;
+      background: rgba(32, 201, 166, .12);
+      border: 1px solid rgba(32, 201, 166, .35);
+      color: #20C9A6;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .dr-module-header p {
+      color: #8892A4;
+      font-size: .95rem;
+      max-width: 520px;
+      margin: 10px auto 0;
+    }
+
+    /* Progress bar for roadmap section */
+    .dr-progress-wrap {
+      height: 3px;
+      background: rgba(255, 255, 255, .06);
+      border-radius: 3px;
+      max-width: 700px;
+      margin: 18px auto 0;
+      overflow: hidden;
+    }
+
+    #drProgressBar {
+      height: 100%;
+      width: 0%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #20C9A6, #3B82F6);
+      box-shadow: 0 0 8px #20C9A6;
+      transition: width .08s linear;
+    }
+
+    /* Road SVG wrapper */
+    .dr-road-wrap {
+      max-width: 860px;
+      margin: 8px auto 0;
+      padding: 0 20px 30px;
+      position: relative;
+    }
+
+    .dr-road-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .55));
+    }
+
+    #drRoadFill {
+      stroke-dasharray: 2400;
+      stroke-dashoffset: 2400;
+      transition: stroke-dashoffset .06s linear;
+    }
+
+    .dr-pin {
+      cursor: pointer;
+    }
+
+    .dr-pin .dr-pin-body {
+      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), filter .25s;
+    }
+
+    .dr-pin:hover .dr-pin-body {
+      transform: scale(1.18) translateY(-5px);
+      filter: brightness(1.3) drop-shadow(0 0 14px currentColor);
+    }
+
+    /* Tooltip */
+    #drTooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .18s, transform .18s;
+      max-width: 255px;
+    }
+
+    #drTooltip.dr-tt-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dr-tt-box {
+      background: #1A1D2E;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .65);
+    }
+
+    .dr-tt-box h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .dr-tt-box p {
+      font-size: 12px;
+      color: #8892A4;
+      line-height: 1.5;
+    }
+
+    /* Step cards grid */
+    .dr-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px 24px 40px;
+    }
+
+    .dr-step-card {
+      background: #1A1D2E;
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 20px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease, border-color .3s, box-shadow .3s;
+    }
+
+    .dr-step-card.dr-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dr-step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
+      border-color: var(--dr-accent);
+    }
+
+    .dr-step-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--dr-accent);
+      margin-bottom: 10px;
+    }
+
+    .dr-step-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .dr-step-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .dr-step-desc {
+      font-size: .88rem;
+      color: #8892A4;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .dr-tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1);
+      margin: 0 4px 5px 0;
+    }
+
+    .dr-res-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--dr-accent);
+      background: transparent;
+      color: var(--dr-accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .dr-res-btn:hover {
+      background: var(--dr-accent);
+      color: #000;
+    }
+
+    .dr-res-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .dr-res-panel.dr-panel-open {
+      display: block;
+      animation: drSlideDown .22s ease;
+    }
+
+    @keyframes drSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-7px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .dr-res-panel h5 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--dr-accent);
+      margin-bottom: 9px;
+    }
+
+    .dr-res-panel ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .dr-res-panel li {
+      font-size: 12.5px;
+      color: #8892A4;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dr-res-panel li::before {
+      content: '→';
+      color: var(--dr-accent);
+      font-weight: 700;
+    }
+
+    /* Pro Tips */
+    .dr-tips-wrap {
+      max-width: 760px;
+      margin: 0 auto 20px;
+      padding: 0 24px;
+    }
+
+    .dr-tips-wrap h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .dr-tip-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      background: #1A1D2E;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .07);
+      transition: border-color .3s;
+    }
+
+    .dr-tip-row:hover {
+      border-color: rgba(32, 201, 166, .3);
+    }
+
+    .dr-tip-emoji {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .dr-tip-text strong {
+      font-family: 'Outfit', sans-serif;
+      font-size: .92rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .dr-tip-text span {
+      font-size: .85rem;
+      color: #8892A4;
+      line-height: 1.55;
+    }
+
+    /* =============================================
+     ARCHITECT VISUAL ROAD – Dynamic for any career
+  ============================================= */
+    .arch-visual-road-wrap {
+      margin: 32px 0 0;
+      padding: 28px 0 8px;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 20px;
+    }
+
+    .arch-road-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .arch-road-header h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #e4e8f0;
+    }
+
+    .arch-road-header p {
+      font-size: .85rem;
+      color: #8892A4;
+    }
+
+    .arch-road-svg-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 12px;
+      position: relative;
+    }
+
+    .arch-road-svg-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .55));
+    }
+
+    /* Pin hover */
+    .arch-pin {
+      cursor: pointer;
+    }
+
+    .arch-pin .arch-pin-body {
+      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), filter .25s;
+    }
+
+    .arch-pin:hover .arch-pin-body {
+      transform: scale(1.2) translateY(-5px);
+      filter: brightness(1.3) drop-shadow(0 0 14px currentColor);
+    }
+
+    /* Tooltip */
+    #archRoadTooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .18s, transform .18s;
+      max-width: 260px;
+    }
+
+    #archRoadTooltip.arch-tt-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .arch-tt-box {
+      background: #1a1d2e;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .7);
+    }
+
+    .arch-tt-box h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .arch-tt-box p {
+      font-size: 12px;
+      color: #8892A4;
+      line-height: 1.5;
+    }
+
+    /* Step Cards Grid */
+    .arch-step-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      max-width: 1040px;
+      margin: 24px auto 8px;
+      padding: 0 12px;
+    }
+
+    .arch-step-card {
+      background: #1a1d2e;
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .55s ease, transform .55s ease, border-color .3s, box-shadow .3s;
+    }
+
+    .arch-step-card.arch-sc-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .arch-step-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--asc-accent);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+    }
+
+    .arch-sc-num {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--asc-accent);
+      margin-bottom: 8px;
+    }
+
+    .arch-sc-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .arch-sc-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .arch-sc-desc {
+      font-size: .85rem;
+      color: #8892A4;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .arch-sc-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .1);
+      margin: 0 4px 5px 0;
+    }
+
+    /* Highlighted card when pin is clicked */
+    .arch-step-card.arch-sc-active {
+      border-color: var(--asc-accent) !important;
+      box-shadow: 0 0 0 2px var(--asc-accent), 0 16px 40px rgba(0, 0, 0, .5);
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MATRIX RAIN CANVAS -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">
+        <span class="logo-bracket">&lt;</span>GenZ Coded<span class="logo-bracket">/&gt;</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#lakshya" class="nav-link" data-section="lakshya">🎯 Lakshya</a></li>
+        <li><a href="#progress" class="nav-link" data-section="progress">📊 Progress</a></li>
+        <li><a href="#opportunities" class="nav-link" data-section="opportunities">🎯 Opportunities</a></li>
+        <li><a href="#architect" class="nav-link" data-section="architect">🗺️ Architect</a></li>
+        <li><a href="#readiness" class="nav-link" data-section="readiness">🎯 Skill Gap</a></li>
+        <li><a href="#junction" class="nav-link" data-section="junction">📹 One-Shot</a></li>
+        <li><a href="#arena" class="nav-link" data-section="arena">🔥 Agni Priksha</a></li>
+        <li><a href="#bazaar" class="nav-link" data-section="bazaar">🛍️ Bazaar</a></li>
+        <li><a href="#skillswap" class="nav-link" data-section="skillswap">⚡ SkillSwap</a></li>
+        <li><a href="#gighub" class="nav-link" data-section="gighub">🌟 Gig Hub</a></li>
+        <li><a href="#community" class="nav-link" data-section="community">🤝 Community</a></li>
+        <li><a href="profile.html" class="nav-link" data-section="profile">👤 Profile</a></li>
+        <!-- Auth Widget: Shown/Hidden via JS -->
+        <li id="navAuthLoginBlock">
+          <button id="navLoginBtn" class="btn-nav-cta btn-google-login" onclick="loginWithGoogle()">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo" class="google-icon" style="width:16px; height:16px; margin-right:8px; vertical-align:middle;">
+            Continue with Google
+          </button>
+        </li>
+        <li id="navAuthUserBlock" class="nav-user-profile" style="display:none; align-items:center; gap:12px;">
+          <a href="profile.html" class="nav-user-link" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
+            <img id="navUserAvatar" src="" class="nav-user-avatar" alt="Avatar" style="width:32px; height:32px; border-radius:50%; border:2px solid #3B82F6;">
+            <span id="navUserName" class="nav-user-name" style="color:#F8FAFC; font-weight:600; font-size:0.9rem;"></span>
+          </a>
+          <button id="navLogoutBtn" class="btn-logout" onclick="logoutGoogle()" style="background:rgba(239,68,68,0.1); color:#EF4444; border:1px solid rgba(239,68,68,0.2); padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.85rem; transition:all 0.2s ease;">Logout 🚪</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-pulse"></span>
+        🚀 The Future of Student Success is Here
+      </div>
+      <h1 class="hero-title">
+        <span class="gradient-text">Coded</span> for Your Ambition.<br />
+        <span class="gradient-text-alt">Decoded</span> for Your Success.
+      </h1>
+      <p class="hero-sub">India ka pehla Student Super App – AI Career Roadmaps, One-Shot Learning, Smart Practice,
+        P2P Marketplace, Gig Hub, &amp; Niche Mentorship. Sab ek jagah pe. 🔥</p>
+      <div class="hero-ctas">
+        <a href="#architect" class="btn-primary" id="heroMainCta">
+          <span>Build My Roadmap</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="50000">0</span><span>+</span>
+          <span class="stat-label">Students</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="200">0</span><span>+</span>
+          <span class="stat-label">Career Paths</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="6">0</span>
+          <span class="stat-label">Super Modules</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="floating-card card-1">
+          <div class="fc-icon">🗺️</div>
+          <div class="fc-text">
+            <div class="fc-title">AI Roadmap Ready</div>
+            <div class="fc-sub">Doctor → 6 yr plan generated</div>
+          </div>
+          <div class="fc-badge green">✓</div>
+        </div>
+        <div class="floating-card card-2">
+          <div class="fc-icon">🎯</div>
+          <div class="fc-text">
+            <div class="fc-title">Skill Badge Earned!</div>
+            <div class="fc-sub">Python Rookie 🐍</div>
+          </div>
+          <div class="fc-badge purple">NEW</div>
+        </div>
+        <div class="floating-card card-3">
+          <div class="fc-icon">💰</div>
+          <div class="fc-text">
+            <div class="fc-title">₹2,400 Earned</div>
+            <div class="fc-sub">Sold 3 notes this week</div>
+          </div>
+          <div class="fc-badge cyan">🔥</div>
+        </div>
+        <div class="main-orb">
+          <div class="orb-inner">
+            <span class="orb-text">&lt;/&gt;</span>
+          </div>
+          <div class="orb-ring ring-1"></div>
+          <div class="orb-ring ring-2"></div>
+          <div class="orb-ring ring-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 PILLARS OVERVIEW -->
+  <section class="pillars-section" id="pillars">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">THE ECOSYSTEM</span>
+        <h2 class="section-title">8 Pillars. 1 App. <span class="gradient-text">Infinite Growth.</span></h2>
+        <p class="section-sub">Class 8th se College Graduate tak – har stage ke liye tools hai tere paas.</p>
+      </div>
+      <div class="pillars-grid">
+        <a href="#lakshya" class="pillar-card" data-delay="0">
+          <div class="pillar-glow purple"></div>
+          <div class="pillar-icon">🎯</div>
+          <h3>Lakshya Roadmap</h3>
+          <p>Real personalized roadmap engine based on your exact profile, goals & study pace.</p>
+          <div class="pillar-tag live">🔥 LIVE</div>
+        </a>
+        <a href="#architect" class="pillar-card" data-delay="10">
+          <div class="pillar-glow"></div>
+          <div class="pillar-icon">🗺️</div>
+          <h3>The Architect</h3>
+          <p>AI-powered career roadmap engine. Class 10th se dream career tak ka pura plan.</p>
+          <div class="pillar-tag live">🟢 LIVE</div>
+        </a>
+        <a href="#opportunities" class="pillar-card" data-delay="25">
+          <div class="pillar-glow cyan"></div>
+          <div class="pillar-icon">🎯</div>
+          <h3>Opportunity Finder</h3>
+          <p>Discover internships, hackathons, scholarships and competitions matched to your skills.</p>
+          <div class="pillar-tag live">🟢 LIVE</div>
+        </a>
+        <a href="#readiness" class="pillar-card" data-delay="50">
+          <div class="pillar-glow blue"></div>
+          <div class="pillar-icon">🎯</div>
+          <h3>Skill Gap Engine</h3>
+          <p>Career readiness percentage, skill benchmarks, gap identification & AI next steps.</p>
+          <div class="pillar-tag live">🔥 LIVE</div>
+        </a>
+        <a href="#junction" class="pillar-card" data-delay="100">
+          <div class="pillar-glow purple"></div>
+          <div class="pillar-icon">📹</div>
+          <h3>One-Shot Junction</h3>
+          <p>Curated YouTube one-shots with AI cheat sheets, timestamps, and in-video doubt solver.</p>
+          <div class="pillar-tag soon">⚡ SOON</div>
+        </a>
+        <a href="#arena" class="pillar-card" data-delay="200">
+          <div class="pillar-glow yellow"></div>
+          <div class="pillar-icon">🎯</div>
+          <h3>Agni Priksha</h3>
+          <p>Fire-level skill battles. Select a battlefield, answer under pressure, prove your mettle.</p>
+          <div class="pillar-tag live">🔥 LIVE</div>
+        </a>
+        <a href="#bazaar" class="pillar-card" data-delay="300">
+          <div class="pillar-glow green"></div>
+          <div class="pillar-icon">🛍️</div>
+          <h3>The Bazaar</h3>
+          <p>P2P Marketplace – books, digital notes, Notion templates. Escrow-backed safety.</p>
+          <div class="pillar-tag soon">⚡ SOON</div>
+        </a>
+        <a href="#gighub" class="pillar-card" data-delay="400">
+          <div class="pillar-glow orange"></div>
+          <div class="pillar-icon">🌟</div>
+          <h3>The Gig Hub</h3>
+          <p>Badge → Gig. Earn while you learn. Relevant mini-gigs matched to your skill level.</p>
+          <div class="pillar-tag soon">⚡ SOON</div>
+        </a>
+        <a href="#community" class="pillar-card" data-delay="500">
+          <div class="pillar-glow pink"></div>
+          <div class="pillar-icon">🤝</div>
+          <h3>Community Coded</h3>
+          <p>Niche career circles with verified expert AMA sessions for direct mentorship.</p>
+          <div class="pillar-tag soon">⚡ SOON</div>
+        </a>
+      </div>
+    </div>
+  <!-- LAKSHYA PERSONALIZED ROADMAP SECTION -->
+  <section class="module-section lakshya-section" id="lakshya">
+    <div class="section-container" id="lakshyaModuleContainer">
+      <!-- RENDERED DYNAMICALLY BY JS -->
+    </div>
+  </section>
+
+  <!-- STUDENT PROGRESS DASHBOARD SECTION -->
+  <section class="module-section progress-section" id="progress">
+    <!-- SVG Gradient Definition for Circular Gauge Ring -->
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="progGlowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00f5ff" />
+          <stop offset="50%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#a855f7" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="section-container">
+      
+      <!-- 1. Header Bar -->
+      <div class="prog-header-bar">
+        <div class="prog-header-left">
+          <span class="section-tag" style="color:#00f5ff;background:rgba(0,245,255,.1);border-color:rgba(0,245,255,.3);">
+            CAREER PROGRESS CENTER 📊
+          </span>
+          <h2>📊 My Progress</h2>
+          <p>Track your learning, skills and career journey</p>
+        </div>
+        <div class="prog-header-right">
+          <!-- Notification Bell -->
+          <div class="prog-notif-wrap">
+            <button class="prog-notif-btn" id="progNotifBtn" onclick="progToggleNotifDropdown()" title="Notifications">
+              🔔
+              <span class="prog-notif-badge" id="progNotifBadge">2</span>
+            </button>
+
+            <!-- Notifications Dropdown -->
+            <div class="prog-notif-dropdown" id="progNotifDropdown">
+              <div class="prog-notif-title">Recent Notifications 🔔</div>
+              <div class="prog-notif-item">
+                🔥 Great job! 7-day learning streak maintained.
+                <div class="prog-notif-time">1 hour ago</div>
+              </div>
+              <div class="prog-notif-item">
+                🎯 New Agni Priksha quiz available: System Design
+                <div class="prog-notif-time">5 hours ago</div>
+              </div>
+              <div class="prog-notif-item">
+                ⚡ SkillSwap match found: Priya wants to learn Python!
+                <div class="prog-notif-time">1 day ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Profile Avatar -->
+          <div class="prog-user-pill">
+            <div class="prog-avatar">A</div>
+            <div class="prog-user-info">
+              <span class="prog-user-name">Abhay Shekhawat</span>
+              <span class="prog-user-role">Software Engineer Track</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Overall Progress Card -->
+      <div class="prog-overall-card">
+        <div class="prog-overall-flex">
+          <!-- Circular gauge ring -->
+          <div class="prog-circle-wrap">
+            <svg class="prog-circle-svg" viewBox="0 0 110 110">
+              <circle class="prog-circle-bg" cx="55" cy="55" r="48" />
+              <circle class="prog-circle-ring" id="progCircleRing" cx="55" cy="55" r="48" />
+            </svg>
+            <div class="prog-circle-content">
+              <div class="prog-circle-val" id="progCircleVal">68%</div>
+              <div class="prog-circle-lbl">CAREER INDEX</div>
+            </div>
+          </div>
+
+          <div class="prog-overall-info">
+            <span class="prog-tag-pill">🎯 OVERALL PROGRESS INDEX</span>
+            <h3 class="prog-overall-title">Overall Progress: <span class="gradient-text" id="progOverallTextVal">68%</span></h3>
+            <p class="prog-overall-sub" id="progOverallSubtext">
+              You're making great progress! Calculated across learning, career roadmap, Agni Priksha quizzes, skills, and projects.
+            </p>
+            <div class="prog-mini-metrics">
+              <div class="prog-mini-metric">
+                <span class="prog-mm-dot" style="background:#3B82F6;"></span>
+                <span>Roadmap: <strong>70%</strong></span>
+              </div>
+              <div class="prog-mini-metric">
+                <span class="prog-mm-dot" style="background:#10B981;"></span>
+                <span>Learning: <strong>80%</strong></span>
+              </div>
+              <div class="prog-mini-metric">
+                <span class="prog-mm-dot" style="background:#FF5C5C;"></span>
+                <span>Skill Tests: <strong>82% avg</strong></span>
+              </div>
+              <div class="prog-mini-metric">
+                <span class="prog-mm-dot" style="background:#A78BFA;"></span>
+                <span>Projects: <strong>75%</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. MOST IMPORTANT — NEXT STEP CARD -->
+      <div class="prog-nextstep-card">
+        <div class="prog-nextstep-flex">
+          <div class="prog-nextstep-left">
+            <span class="prog-next-badge" id="progNextBadge">HIGH PRIORITY 🎯</span>
+            <h3 id="progNextTitle">🎯 Complete your System Design & Microservices Skill Test</h3>
+            <p id="progNextDesc">
+              You're currently at Step 8 of your Software Engineer roadmap. Completing this Agni Priksha test will boost your overall career index by +12%!
+            </p>
+          </div>
+          <div class="prog-nextstep-right">
+            <button class="prog-btn-continue" id="progNextBtn" data-target="arena">Continue →</button>
+            <button class="prog-btn-cycle" onclick="progCycleNextStep()" title="Show another recommendation">🔄</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Progress Overview (Grid of 6 Cards) -->
+      <div class="prog-overview-grid">
+        <!-- 1. Career Roadmap -->
+        <div class="prog-card">
+          <div class="prog-card-top">
+            <div class="prog-card-icon" style="background:rgba(59,130,246,0.15);color:#3B82F6;">🎯</div>
+            <span style="font-size:0.75rem;font-weight:700;color:#3B82F6;">70%</span>
+          </div>
+          <div class="prog-card-lbl">Career Roadmap</div>
+          <div class="prog-card-val" id="progValRoadmap">7/10 steps</div>
+          <div class="prog-card-bar-track">
+            <div class="prog-card-bar-fill" id="progBarRoadmap" style="width:70%;background:linear-gradient(90deg, #3B82F6, #60A5FA);"></div>
+          </div>
+        </div>
+
+        <!-- 2. Learning -->
+        <div class="prog-card">
+          <div class="prog-card-top">
+            <div class="prog-card-icon" style="background:rgba(16,185,129,0.15);color:#10B981;">📚</div>
+            <span style="font-size:0.75rem;font-weight:700;color:#10B981;">80%</span>
+          </div>
+          <div class="prog-card-lbl">Learning</div>
+          <div class="prog-card-val" id="progValLearning">24 completed</div>
+          <div class="prog-card-bar-track">
+            <div class="prog-card-bar-fill" id="progBarLearning" style="width:80%;background:linear-gradient(90deg, #10B981, #34D399);"></div>
+          </div>
+        </div>
+
+        <!-- 3. Skill Tests -->
+        <div class="prog-card">
+          <div class="prog-card-top">
+            <div class="prog-card-icon" style="background:rgba(255,92,92,0.15);color:#FF5C5C;">🔥</div>
+            <span style="font-size:0.75rem;font-weight:700;color:#FF5C5C;">82%</span>
+          </div>
+          <div class="prog-card-lbl">Skill Tests</div>
+          <div class="prog-card-val" id="progValTests">82% average</div>
+          <div class="prog-card-bar-track">
+            <div class="prog-card-bar-fill" id="progBarTests" style="width:82%;background:linear-gradient(90deg, #FF5C5C, #F87171);"></div>
+          </div>
+        </div>
+
+        <!-- 4. Skills -->
+        <div class="prog-card">
+          <div class="prog-card-top">
+            <div class="prog-card-icon" style="background:rgba(167,139,250,0.15);color:#A78BFA;">🧠</div>
+            <span style="font-size:0.75rem;font-weight:700;color:#A78BFA;">83%</span>
+          </div>
+          <div class="prog-card-lbl">Skills</div>
+          <div class="prog-card-val" id="progValSkills">5 unlocked</div>
+          <div class="prog-card-bar-track">
+            <div class="prog-card-bar-fill" id="progBarSkills" style="width:83%;background:linear-gradient(90deg, #A78BFA, #C084FC);"></div>
+          </div>
+        </div>
+
+        <!-- 5. Badges -->
+        <div class="prog-card">
+          <div class="prog-card-top">
+            <div class="prog-card-icon" style="background:rgba(245,158,11,0.15);color:#F59E0B;">🏆</div>
+            <span style="font-size:0.75rem;font-weight:700;color:#F59E0B;">80%</span>
+          </div>
+          <div class="prog-card-lbl">Badges</div>
+          <div class="prog-card-val" id="progValBadges">4 earned</div>
+          <div class="prog-card-bar-track">
+            <div class="prog-card-bar-fill" id="progBarBadges" style="width:80%;background:linear-gradient(90deg, #F59E0B, #FBBF24);"></div>
+          </div>
+        </div>
+
+        <!-- 6. Projects -->
+        <div class="prog-card">
+          <div class="prog-card-top">
+            <div class="prog-card-icon" style="background:rgba(6,182,212,0.15);color:#06B6D4;">💻</div>
+            <span style="font-size:0.75rem;font-weight:700;color:#06B6D4;">75%</span>
+          </div>
+          <div class="prog-card-lbl">Projects</div>
+          <div class="prog-card-val" id="progValProjects">3 completed</div>
+          <div class="prog-card-bar-track">
+            <div class="prog-card-bar-fill" id="progBarProjects" style="width:75%;background:linear-gradient(90deg, #06B6D4, #38BDF8);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid (Career Roadmap & Skills Progress) -->
+      <div class="prog-main-grid">
+        
+        <!-- 4. Career Roadmap Progress Card -->
+        <div class="prog-section-card">
+          <div class="prog-sc-header">
+            <h3 class="prog-sc-title">🗺️ Career Roadmap Progress</h3>
+            <button class="prog-link-btn" id="progViewRoadmapBtn">View Roadmap →</button>
+          </div>
+          <div class="prog-roadmap-box">
+            <div class="prog-rm-head">
+              <span class="prog-rm-title" id="progCareerTitle">Career: Software Engineer</span>
+              <span class="prog-rm-pct" id="progCareerPct">70% Complete</span>
+            </div>
+            <div class="prog-rm-bar-track">
+              <div class="prog-rm-bar-fill" id="progCareerBar" style="width:70%;"></div>
+            </div>
+            <div class="prog-rm-steps-summary">
+              <div class="prog-rm-step-item">
+                <span class="prog-rm-step-dot" style="background:#10B981;"></span>
+                <span id="progCompletedSteps">7 Completed</span>
+              </div>
+              <div class="prog-rm-step-item active">
+                <span class="prog-rm-step-dot"></span>
+                <span id="progCurrentStep">Current: Step 8: System Design & Microservices</span>
+              </div>
+              <div class="prog-rm-step-item">
+                <span class="prog-rm-step-dot" style="background:#475569;"></span>
+                <span id="progRemainingSteps">3 Remaining</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Skills Progress Card -->
+        <div class="prog-section-card">
+          <div class="prog-sc-header">
+            <h3 class="prog-sc-title">🧠 Top Skills Progress</h3>
+            <button class="prog-link-btn" id="progViewSkillsBtn">View All Skills →</button>
+          </div>
+          <div class="prog-skills-list" id="progTopSkillsList">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Main Grid (Learning Activity & Learning Streak) -->
+      <div class="prog-main-grid">
+
+        <!-- 6. Learning Activity Section -->
+        <div class="prog-section-card">
+          <div class="prog-sc-header">
+            <h3 class="prog-sc-title">📚 Learning Activity</h3>
+            <span style="font-size:0.8rem;color:#8892A4;">Latest 5 Activities</span>
+          </div>
+          <div class="prog-act-list" id="progActivityList">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+
+        <!-- 7. Learning Streak Section -->
+        <div class="prog-section-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="prog-sc-header">
+            <h3 class="prog-sc-title">🔥 Learning Streak</h3>
+            <span style="font-size:0.85rem;font-weight:800;color:#FB923C;" id="progStreakVal">7 Day Streak</span>
+          </div>
+          
+          <div class="prog-streak-card" style="margin-bottom:0;">
+            <div class="prog-streak-left">
+              <h3>🔥 Active Learning Streak</h3>
+              <p>You've logged learning activity 7 days in a row! Keep up the momentum.</p>
+            </div>
+            <div class="prog-streak-days" id="progStreakDaysContainer">
+              <!-- Dynamically rendered days -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OPPORTUNITY FINDER SECTION -->
+  <section class="module-section opportunities-section" id="opportunities">
+    <div class="section-container">
+      
+      <!-- Opportunities Feature Card -->
+      <div class="opp-hero-card">
+        <div class="opp-hero-icon-wrap">
+          <span class="opp-hero-icon">🎯</span>
+        </div>
+        <h2 class="opp-hero-title">Opportunities</h2>
+        <p class="opp-hero-sub">Discover opportunities matched to your skills</p>
+      </div>
+
+      <!-- 3. Personalized Recommendation: Best Matches For You -->
+      <div style="margin-bottom:32px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;">
+          <div>
+            <h3 style="font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:800;color:#f1f5f9;display:flex;align-items:center;gap:8px;">
+              🔥 Best Matches For You
+            </h3>
+            <span style="font-size:0.85rem;color:#8892A4;">Based on your career goal, skills and education</span>
+          </div>
+          <span class="opp-verified-pill">AI Profile Synced ⚡</span>
+        </div>
+        <div class="opp-grid" id="oppBestMatchesGrid">
+          <!-- Dynamically populated top matches -->
+        </div>
+      </div>
+
+      <!-- 4. Category Tabs -->
+      <div class="opp-tabs-row" id="oppCategoryTabs">
+        <button class="opp-tab-btn active" onclick="oppSwitchCategory('All', this)">All</button>
+        <button class="opp-tab-btn" onclick="oppSwitchCategory('Internships', this)">💼 Internships</button>
+        <button class="opp-tab-btn" onclick="oppSwitchCategory('Hackathons', this)">🏆 Hackathons</button>
+        <button class="opp-tab-btn" onclick="oppSwitchCategory('Scholarships', this)">💰 Scholarships</button>
+        <button class="opp-tab-btn" onclick="oppSwitchCategory('Competitions', this)">🥇 Competitions</button>
+        <button class="opp-tab-btn" onclick="oppSwitchCategory('Fellowships', this)">🎓 Fellowships</button>
+        <button class="opp-tab-btn" onclick="oppSwitchCategory('Events', this)">📚 Events</button>
+      </div>
+
+      <!-- 5. Search + Filter Bar -->
+      <div class="opp-search-row">
+        <div class="opp-search-wrap">
+          <span class="opp-search-icon">🔍</span>
+          <input type="text" id="oppSearchInput" class="opp-search-input" placeholder="Search opportunities by title, company, skills..." oninput="oppHandleSearch(this.value)" />
+        </div>
+        <button class="opp-filter-trigger-btn" onclick="oppOpenFilterModal()">
+          <span>⚙</span> Filters
+        </button>
+      </div>
+
+      <!-- 6 & 12. Main Opportunity Cards Grid / Empty State -->
+      <div class="opp-grid" id="oppGridContainer">
+        <!-- Dynamically rendered opportunity cards -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="bzr-empty" id="oppEmptyState" style="display:none;text-align:center;padding:40px 20px;">
+        <div style="font-size:48px;margin-bottom:10px;">🔍</div>
+        <h3 style="font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:800;color:#f1f5f9;margin-bottom:6px;">No opportunities found</h3>
+        <p style="color:#8892A4;font-size:0.9rem;margin-bottom:16px;">Try changing your filters or search terms.</p>
+        <button class="module-cta-btn" onclick="oppClearFilters()">Clear Filters</button>
+      </div>
+
+      <!-- Two Column Layout: Application Tracker & Closing Soon -->
+      <div class="prog-main-grid" style="margin-top:40px;">
+        <!-- 10. Application Tracker -->
+        <div class="prog-section-card">
+          <div class="prog-sc-header">
+            <h3 class="prog-sc-title">📋 My Applications</h3>
+            <span style="font-size:0.8rem;color:#8892A4;">Tracker</span>
+          </div>
+          <div class="opp-card-meta-row" id="oppAppTrackerGrid" style="margin-bottom:16px;">
+            <!-- Stat counts -->
+          </div>
+          <div id="oppAppTrackerList">
+            <!-- List of applications -->
+          </div>
+        </div>
+
+        <!-- 11. Closing Soon Alert Section -->
+        <div class="prog-section-card">
+          <div class="prog-sc-header">
+            <h3 class="prog-sc-title">⏰ Closing Soon</h3>
+            <span style="font-size:0.8rem;color:#FF5C5C;font-weight:700;">Approaching Deadlines</span>
+          </div>
+          <div class="opp-closing-list" id="oppClosingSoonList">
+            <!-- Dynamically populated closing soon items -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Saved Opportunities Section -->
+      <div class="prog-section-card" style="margin-top:24px;">
+        <div class="prog-sc-header">
+          <h3 class="prog-sc-title">🔖 Saved Opportunities (<span id="oppSavedCountBadge">0</span>)</h3>
+        </div>
+        <div class="opp-grid" id="oppSavedList" style="margin-bottom:0;">
+          <!-- Dynamically populated saved opportunities -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- THE ARCHITECT SECTION (FUNCTIONAL) -->
+  <section class="module-section architect-section" id="architect">
+    <div class="section-container">
+      <div class="section-header" style="position:relative;">
+        <!-- Mera Lakshya Side Entry Button -->
+        <button class="mera-lakshya-entry-btn" id="mlEntryBtn" onclick="mlOpenWizardOrRoadmap()" title="🎯 Mera Lakshya — Create your personalized roadmap">
+          <span class="ml-entry-icon">🎯</span>
+          <span class="ml-entry-text" id="mlEntryText">Mera Lakshya</span>
+          <span class="ml-entry-badge" id="mlEntryBadge">Create</span>
+        </button>
+
+        <span class="section-tag">MODULE 01</span>
+        <h2 class="section-title">🗺️ The <span class="gradient-text">Architect</span></h2>
+        <p class="section-sub">Type karo apna dream career. AI tumhara pura blueprint tayar karega – streams, exams,
+          skills, aur timeline sab kuch.</p>
+      </div>
+
+      <!-- SEARCH INPUT -->
+      <div class="architect-search-wrap">
+        <div class="search-box" id="searchBox">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="careerInput"
+            placeholder='Try: "Software Engineer", "Doctor", "UI/UX Designer", "CA"...' autocomplete="off" />
+          <button class="search-btn" id="generateBtn">
+            <span id="btnText">Generate Roadmap ⚡</span>
+            <div class="btn-loader" id="btnLoader" style="display:none">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </button>
+        </div>
+        <div class="quick-careers">
+          <span class="quick-label">Quick:</span>
+          <button class="quick-chip" data-career="Software Engineer">💻 Software Engineer</button>
+          <button class="quick-chip" data-career="Doctor (MBBS)">🩺 Doctor</button>
+          <button class="quick-chip" data-career="Chartered Accountant">📊 CA</button>
+          <button class="quick-chip" data-career="Game Developer">🎮 Game Dev</button>
+          <button class="quick-chip" data-career="UI/UX Designer">🎨 UI/UX Designer</button>
+          <button class="quick-chip" data-career="IAS Officer">🏛️ IAS Officer</button>
+        </div>
+      </div>
+
+      <!-- API KEY INPUT (collapsible) -->
+      <div class="api-key-section" id="apiKeySection">
+        <button class="api-toggle" id="apiToggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            <path d="M4.93 4.93a10 10 0 0 0 0 14.14" />
+          </svg>
+          Configure Gemini API Key
+        </button>
+        <div class="api-key-panel" id="apiKeyPanel" style="display:none">
+          <p>Enter your <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Gemini API
+              Key</a> to enable AI-powered roadmaps:</p>
+          <div class="api-key-input-wrap">
+            <input type="password" id="apiKeyInput" placeholder="AIza..." />
+            <button class="btn-save-key" id="saveKeyBtn">Save Key 🔑</button>
+          </div>
+          <span class="api-note">🔐 Key is stored locally in your browser. Never sent to our servers.</span>
+        </div>
+      </div>
+
+      <!-- ROADMAP OUTPUT -->
+      <div class="roadmap-output" id="roadmapOutput" style="display:none">
+
+        <!-- CAREER HEADER -->
+        <div class="roadmap-career-header" id="roadmapCareerHeader">
+          <div class="career-title-block">
+            <div class="career-emoji" id="careerEmoji">💻</div>
+            <div>
+              <h3 id="careerTitle">Software Engineer</h3>
+              <p id="careerTagline">Building the digital world, one line at a time.</p>
+            </div>
+          </div>
+          <div class="career-meta-badges" id="careerMetaBadges">
+            <div class="meta-badge"><span>⏱️</span>
+              <div>
+                <div class="mb-val" id="metaDuration">4-6 Years</div>
+                <div class="mb-label">To Land First Job</div>
+              </div>
+            </div>
+            <div class="meta-badge"><span>💰</span>
+              <div>
+                <div class="mb-val" id="metaSalary">₹5L - ₹40L+</div>
+                <div class="mb-label">Starting Package</div>
+              </div>
+            </div>
+            <div class="meta-badge"><span>📈</span>
+              <div>
+                <div class="mb-val" id="metaDemand">Very High</div>
+                <div class="mb-label">Job Demand</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AM I LATE CHECK -->
+        <div class="am-i-late-section">
+          <h4>⏰ Am I Late? Reality Check</h4>
+          <div class="late-grid" id="lateGrid">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="timeline-section">
+          <h4>📅 Your Journey Timeline</h4>
+          <div class="timeline-container" id="timelineContainer">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+        <!-- VISUAL ROAD ROADMAP (generated dynamically) -->
+        <div class="arch-visual-road-wrap" id="archVisualRoadWrap" style="display:none;">
+          <div class="arch-road-header">
+            <h4>🛣️ Visual Journey Map</h4>
+            <p>Har pin par hover karo – click karte hi us step ki detail neeche dikhegi!</p>
+          </div>
+          <div class="arch-road-svg-container" id="archRoadSvgContainer">
+            <!-- SVG injected by JS -->
+          </div>
+          <div id="archRoadTooltip">
+            <div class="arch-tt-box">
+              <h4 id="archTtTitle"></h4>
+              <p id="archTtBody"></p>
+            </div>
+          </div>
+          <!-- Step cards injected by JS -->
+          <div class="arch-step-cards-grid" id="archStepCardsGrid"></div>
+        </div>
+
+        <!-- PIVOT BUTTON -->
+        <div class="pivot-section">
+          <div class="pivot-card">
+            <div class="pivot-icon">🔄</div>
+            <div class="pivot-content">
+              <h4>The Pivot Button</h4>
+              <p>Changed your mind? Enter a new career below and AI will show you which skills from your current path
+                transfer over – zero waste!</p>
+              <div class="pivot-input">
+                <input type="text" id="pivotInput" placeholder="New dream career..." />
+                <button class="btn-pivot" id="pivotBtn">Find My Pivot ⚡</button>
+              </div>
+            </div>
+          </div>
+          <div class="pivot-result" id="pivotResult" style="display:none"></div>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="resources-section" id="resourcesSection">
+          <h4>🎒 Key Resources &amp; Exams</h4>
+          <div class="resources-grid" id="resourcesGrid">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PLACEHOLDER when no roadmap -->
+      <div class="roadmap-placeholder" id="roadmapPlaceholder">
+        <div class="placeholder-visual">
+          <div class="ph-node active">Class 10th</div>
+          <div class="ph-line"></div>
+          <div class="ph-node">Stream Choice</div>
+          <div class="ph-line dim"></div>
+          <div class="ph-node dim">Entrance Exams</div>
+          <div class="ph-line dim"></div>
+          <div class="ph-node dim">College</div>
+          <div class="ph-line dim"></div>
+          <div class="ph-node dim glow-final">🏆 Dream Career</div>
+        </div>
+        <p>Search your dream career above to unlock your personalized roadmap</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI SKILL GAP & CAREER READINESS ENGINE SECTION -->
+  <section class="module-section readiness-section" id="readiness">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag" style="color:#60A5FA;background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);">MODULE 07 — LIVE 🎯</span>
+        <h2 class="section-title">🎯 AI Skill Gap &amp; <span class="gradient-text">Career Readiness</span> Engine</h2>
+        <p class="section-sub">Find out exactly where you stand today. Compare your current skills against industry benchmarks, measure your readiness score, and get personalized AI guidance.</p>
+      </div>
+
+      <!-- CONTROLS & CAREER SELECTOR -->
+      <div class="sg-controls-bar">
+        <div class="sg-career-picker">
+          <span class="sg-picker-label">Target Career:</span>
+          <select id="sgCareerSelect" class="sg-select">
+            <option value="Software Engineer">💻 Software Engineer</option>
+            <option value="Data Scientist">📊 Data Scientist</option>
+            <option value="AI/ML Engineer">🤖 AI/ML Engineer</option>
+            <option value="Data Analyst">📈 Data Analyst</option>
+            <option value="UI/UX Designer">🎨 UI/UX Designer</option>
+            <option value="Cybersecurity Analyst">🛡️ Cybersecurity Analyst</option>
+            <option value="Product Manager">🎯 Product Manager</option>
+            <option value="Doctor (MBBS)">🩺 Doctor (MBBS)</option>
+            <option value="Chartered Accountant">📊 Chartered Accountant (CA)</option>
+            <option value="Game Developer">🎮 Game Developer</option>
+            <option value="Custom">✨ Enter Custom Career...</option>
+          </select>
+          <input type="text" id="sgCustomCareerInput" class="sg-custom-inp" placeholder="Type custom career..." style="display:none;" />
+        </div>
+        <button class="sg-btn-add-skill" id="sgBtnAddSkill">➕ Add / Update Skill Level</button>
+      </div>
+
+      <!-- READINESS HERO CARD -->
+      <div class="sg-score-hero-card">
+        <div class="sg-gauge-wrap">
+          <svg class="sg-svg-gauge" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+            <circle id="sgGaugeRing" cx="60" cy="60" r="54" fill="none" stroke="#3B82F6" stroke-width="10" stroke-linecap="round" style="transition: stroke-dashoffset 1s ease, stroke 0.5s ease;" />
+            <text id="sgGaugeScore" x="60" y="66" text-anchor="middle" class="sg-gauge-val" transform="rotate(90 60 60)">0%</text>
+          </svg>
+          <div id="sgGaugeTier" class="sg-tier-badge rg-tier-developing">Developing</div>
+          <p id="sgGaugeDesc" class="sg-gauge-desc">Calculated based on your verified skills, Agni Priksha quiz scores, and projects.</p>
+        </div>
+
+        <div class="sg-ai-advice-panel">
+          <div class="sg-ai-header">
+            <span>🤖 AI Senior Career Advisor</span>
+          </div>
+          <div id="sgAIAdviceContent">
+            <div class="sg-ai-loading">⚡ Analyzing your skill profile against target career standards...</div>
+          </div>
+          <div class="sg-disclaimer">
+            * Readiness Score is an estimated career preparation indicator based on skill alignment, not an official employment guarantee.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-COLUMN SKILL BREAKDOWN -->
+      <div class="sg-breakdown-grid">
+        <div class="sg-column-card">
+          <div class="sg-col-title green">
+            <span>✅ Strong Skills</span>
+            <small>Above Benchmark</small>
+          </div>
+          <div class="sg-chips-list" id="sgStrongSkills"></div>
+        </div>
+
+        <div class="sg-column-card">
+          <div class="sg-col-title yellow">
+            <span>⚡ Skills to Improve</span>
+            <small>Needs Polish</small>
+          </div>
+          <div class="sg-chips-list" id="sgImproveSkills"></div>
+        </div>
+
+        <div class="sg-column-card">
+          <div class="sg-col-title red">
+            <span>🚨 Critical Gaps</span>
+            <small>High Priority Missing</small>
+          </div>
+          <div class="sg-chips-list" id="sgCriticalGaps"></div>
+        </div>
+      </div>
+
+      <!-- DETAILED SKILL COMPARISON TABLE -->
+      <div class="sg-detailed-section">
+        <div class="sg-section-h3">
+          <span>📊 Full Skill Benchmark Comparison</span>
+          <small style="color:#8892A4;font-size:0.85rem;font-weight:400;">Current Level vs Target Career Required Level</small>
+        </div>
+        <div class="sg-skills-table-wrap" id="sgAllSkillsList"></div>
+      </div>
+
+      <!-- ARCHITECT ROADMAP STEP ALIGNMENT & RECOMMENDED NEXT STEPS -->
+      <div class="sg-detailed-section">
+        <div class="sg-section-h3">
+          <span>🗺️ The Architect Roadmap Alignment</span>
+          <small style="color:#8892A4;font-size:0.85rem;font-weight:400;">Phases to Skip, Revise, or Focus On</small>
+        </div>
+        <div class="sg-arch-grid" id="sgArchitectAlignment"></div>
+        
+        <div class="sg-next-steps-card">
+          <h4>🚀 Recommended Action Plan</h4>
+          <ul id="sgNextStepsList"></ul>
+        </div>
+      </div>
+
+      <!-- CONNECTED FEATURES CTAS -->
+      <div style="margin-top:40px;">
+        <div class="sg-section-h3" style="margin-bottom:16px;">
+          <span>⚡ Take Action Across GenZ Coded Ecosystem</span>
+        </div>
+        <div class="sg-cta-grid" id="sgConnectedCTAs"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILL EDIT MODAL -->
+  <div class="sg-modal-overlay" id="sgEditModal" style="display:none;" onclick="if(event.target===this) sgCloseModal();">
+    <div class="sg-modal-card">
+      <div class="sg-modal-title">
+        <span>✏️ Update Skill Proficiency</span>
+        <button class="sg-modal-close" onclick="sgCloseModal()">✕</button>
+      </div>
+      <div class="sg-form-group">
+        <label>Skill Name</label>
+        <input type="text" id="sgModalSkillName" class="sg-form-input" placeholder="e.g. Python, SQL, Statistics..." />
+      </div>
+      <div class="sg-form-group">
+        <label>Current Proficiency Level (0 - 100%)</label>
+        <div class="sg-range-wrap">
+          <input type="range" id="sgModalSkillRange" class="sg-range-input" min="0" max="100" value="50" oninput="document.getElementById('sgModalRangeVal').textContent = this.value + '%';" />
+          <span id="sgModalRangeVal" class="sg-range-val">50%</span>
+        </div>
+      </div>
+      <button class="sg-btn-save-modal" onclick="sgSaveSkillFromModal()">💾 Save &amp; Recalculate Readiness</button>
+    </div>
+  </div>
+
+  <!-- ONE-SHOT JUNCTION (LIVE) -->
+  <section class="module-section junction-section" id="junction">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag"
+          style="color:#A78BFA;background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3);">MODULE 02 – LIVE
+          🎬</span>
+        <h2 class="section-title">📹 One-Shot <span class="gradient-text">Junction</span></h2>
+        <p class="section-sub">India's best one-shot YouTube videos — curated by subject with timestamps, chapter-wise
+          navigation, and instant play. Zero scroll, all substance.</p>
+      </div>
+
+      <!-- BREADCRUMB -->
+      <div class="js-breadcrumb" id="js-breadcrumb">🎬 One-Shot Junction</div>
+
+      <!-- SCREEN 1: CATEGORIES -->
+      <div id="js-cat-screen" class="js-screen">
+        <div class="js-cat-grid" id="js-cat-grid"></div>
+      </div>
+
+      <!-- SCREEN 2: SUBJECTS -->
+      <div id="js-sub-screen" class="js-screen" style="display:none;">
+        <div class="js-sub-header">
+          <div class="js-sub-title" id="js-sub-label">Choose Subject</div>
+          <button class="js-back-btn" onclick="jsGoHome()">← Back to Categories</button>
+        </div>
+        <div class="js-sub-grid" id="js-sub-grid"></div>
+      </div>
+
+      <!-- SCREEN 3: VIDEOS -->
+      <div id="js-vid-screen" class="js-screen" style="display:none;">
+        <div class="js-vid-header">
+          <div class="js-vid-title" id="js-vid-label">Videos</div>
+          <div class="js-vid-count" id="js-vid-count"></div>
+        </div>
+        <div class="js-search-box">
+          <span>🔍</span>
+          <input class="js-search-input" id="js-vid-search" type="text"
+            placeholder="Search videos by title or channel..." oninput="jsSearch(this.value)" />
+        </div>
+        <div class="js-vid-grid" id="js-vid-grid"></div>
+        <div class="js-pagination" id="js-pagination"></div>
+        <div style="text-align:center;margin-top:12px;">
+          <button class="js-back-btn" onclick="jsOpenCategory(arguments[0])" style="display:inline-flex;"
+            id="js-sub-back-btn" onclick="history.back()">← Back to Subjects</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ONE-SHOT VIDEO MODAL -->
+  <div class="js-modal-overlay" id="js-modal" onclick="if(event.target===this)jsCloseModal()">
+    <div class="js-modal-card">
+      <div class="js-modal-left">
+        <div class="js-modal-player"><iframe id="js-modal-iframe" src="" allowfullscreen
+            allow="autoplay; encrypted-media"></iframe></div>
+        <div class="js-modal-info">
+          <div class="js-modal-channel" id="js-modal-channel"></div>
+          <div class="js-modal-title" id="js-modal-title"></div>
+          <div class="js-modal-stats" id="js-modal-stats"></div>
+          <div class="js-modal-actions">
+            <a class="js-watch-btn" id="js-modal-watch-link" href="#" target="_blank" rel="noopener">▶ Watch on
+              YouTube</a>
+            <button class="js-close-btn" onclick="jsCloseModal()">✕ Close</button>
+          </div>
+        </div>
+      </div>
+      <div class="js-modal-right">
+        <div class="js-ts-header">⏱ Chapter Timestamps</div>
+        <div class="js-ts-list" id="js-ts-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE AGNI PRIKSHA (LIVE) -->
+  <section class="module-section arena-section agni-section" id="arena">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag agni-tag">MODULE 03 – LIVE 🔥</span>
+        <h2 class="section-title">🔥 The <span class="gradient-text-agni">Agni Priksha</span></h2>
+        <p class="section-sub">Select your battlefield. Answer under pressure. Par karo – ya jalte raho. 🫡</p>
+      </div>
+
+      <!-- BATTLE GRID (Skill Selection) -->
+      <div id="ap-battle-grid" class="ap-battle-grid"></div>
+
+      <!-- QUIZ VIEW -->
+      <div id="ap-quiz-view" style="display:none">
+        <div class="ap-quiz-header">
+          <div class="ap-quiz-skill" id="ap-quiz-skill">💻 Coding</div>
+          <div class="ap-quiz-counter" id="ap-quiz-counter">1 / 10</div>
+        </div>
+        <!-- BURNING FUSE BAR -->
+        <div class="ap-fuse-wrap">
+          <div class="ap-fuse-track">
+            <div class="ap-fuse-bar" id="ap-fuse-bar"></div>
+          </div>
+          <div class="ap-fuse-label">🔥 <span id="ap-fuse-time">15</span>s</div>
+        </div>
+        <div class="ap-question-card">
+          <div class="ap-question-text" id="ap-question-text"></div>
+          <div class="ap-options-wrap" id="ap-options-wrap"></div>
+        </div>
+      </div>
+
+      <!-- RESULT VIEW -->
+      <div id="ap-result-view" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- THE BAZAAR (FULLY FUNCTIONAL) -->
+  <section class="module-section bazaar-section" id="bazaar">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">MODULE 04 – LIVE 🟢</span>
+        <h2 class="section-title">🛍️ The <span class="gradient-text-green">Bazaar</span></h2>
+        <p class="section-sub">Books aur notes khareedo aur becho – directly via WhatsApp. No commission. No middlemen.
+          📚</p>
+      </div>
+      <div class="bzr-tabs">
+        <button class="bzr-tab active" id="bzrBuyTab" onclick="bzrSwitchTab('buy')">🛍️ Browse Listings</button>
+        <button class="bzr-tab" id="bzrSellTab" onclick="bzrSwitchTab('sell')">📦 Post a Book</button>
+        <span class="bzr-count" id="bzrCount">0 listings</span>
+      </div>
+      <div id="bzrBuyPanel">
+        <div class="bzr-search-row">
+          <div class="bzr-search-wrap"><span>🔍</span><input id="bzrSearch" class="bzr-search" type="text"
+              placeholder="Search books, notes, subject..." oninput="bzrRender()" /></div>
+          <select id="bzrFilterCat" class="bzr-select" onchange="bzrRender()">
+            <option value="">All Categories</option>
+            <option value="Engineering">📝 Engineering</option>
+            <option value="UPSC">🏛️ UPSC</option>
+            <option value="Medical">🩺 Medical</option>
+            <option value="Novels">📖 Novels</option>
+            <option value="Handwritten Notes">✏️ Notes</option>
+            <option value="Digital Notes">💻 Digital</option>
+            <option value="School">🏫 School</option>
+            <option value="Other">📦 Other</option>
+          </select>
+          <select id="bzrFilterCond" class="bzr-select" onchange="bzrRender()">
+            <option value="">Any Condition</option>
+            <option value="New">✨ New</option>
+            <option value="Like New">👌 Like New</option>
+            <option value="Good">👍 Good</option>
+            <option value="Used">📚 Used</option>
+          </select>
+        </div>
+        <div class="bzr-grid" id="bzrGrid"></div>
+        <div class="bzr-empty" id="bzrEmpty" style="display:none">
+          <div style="font-size:48px">🔭</div>
+          <p>No listings yet!</p><button class="module-cta-btn" onclick="bzrSwitchTab('sell')">📤 Post Now</button>
+        </div>
+      </div>
+      <div id="bzrSellPanel" style="display:none">
+        <div class="bzr-form-wrap">
+          <form class="bzr-form" onsubmit="bzrPostListing(event)">
+            <div class="bzr-form-row2">
+              <div class="bzr-fg"><label>📕 Book / Notes Title *</label><input type="text" id="bzrTitle"
+                  class="bzr-input" placeholder="e.g. HC Verma Vol 1..." required maxlength="80" /></div>
+              <div class="bzr-fg"><label>👤 Your Name *</label><input type="text" id="bzrSeller" class="bzr-input"
+                  placeholder="e.g. Rahul" required maxlength="30" /></div>
+            </div>
+            <div class="bzr-form-row2">
+              <div class="bzr-fg"><label>🗂️ Category *</label><select id="bzrCat" class="bzr-input" required>
+                  <option value="">Select</option>
+                  <option value="Engineering">📝 Engineering</option>
+                  <option value="UPSC">🏛️ UPSC</option>
+                  <option value="Medical">🩺 Medical</option>
+                  <option value="Novels">📖 Novels</option>
+                  <option value="Handwritten Notes">✏️ Notes</option>
+                  <option value="Digital Notes">💻 Digital PDF</option>
+                  <option value="School">🏫 School</option>
+                  <option value="Other">📦 Other</option>
+                </select></div>
+              <div class="bzr-fg"><label>⭐ Condition *</label><select id="bzrCond" class="bzr-input" required>
+                  <option value="">Select</option>
+                  <option value="New">✨ New</option>
+                  <option value="Like New">👌 Like New</option>
+                  <option value="Good">👍 Good</option>
+                  <option value="Used">📚 Used</option>
+                </select></div>
+            </div>
+            <div class="bzr-form-row2">
+              <div class="bzr-fg"><label>💰 Price (₹) *</label><input type="number" id="bzrPrice" class="bzr-input"
+                  placeholder="e.g. 150" required min="1" /></div>
+              <div class="bzr-fg"><label>📍 Location *</label><input type="text" id="bzrLoc" class="bzr-input"
+                  placeholder="e.g. New Delhi" required maxlength="50" /></div>
+            </div>
+            <div class="bzr-fg"><label>📝 Description</label><textarea id="bzrDesc" class="bzr-input bzr-textarea"
+                placeholder="Edition, condition details..." maxlength="250"></textarea></div>
+            <div class="bzr-fg"><label>📱 WhatsApp Number *</label>
+              <div class="bzr-phone"><span class="bzr-prefix">🇮🇳 +91</span><input type="tel" id="bzrWA"
+                  class="bzr-input bzr-phone-input" placeholder="9876543210" required maxlength="10"
+                  pattern="[0-9]{10}" /></div><small style="color:#888">Hidden – shared only when buyer contacts
+                you</small>
+            </div>
+            <button type="submit" class="bzr-post-btn">🚀 Post Listing Free</button>
+          </form>
+        </div>
+      </div>
+      <div class="bzr-modal-overlay" id="bzrModal" onclick="bzrCloseModal()">
+        <div class="bzr-modal-card" onclick="event.stopPropagation()"><button class="bzr-modal-close"
+            onclick="bzrCloseModal()">✕</button>
+          <div id="bzrModalContent"></div>
+        </div>
+      </div>
+      <div class="bzr-safety">🛡️ <strong>Safety Tip:</strong> Always meet in public places. Never share OTP or UPI PIN.
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLSWAP (FULLY FUNCTIONAL) -->
+  <section class="module-section skillswap-section" id="skillswap">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">MODULE 07 – LIVE ⚡</span>
+        <h2 class="section-title">⚡ <span class="gradient-text-purple">SkillSwap</span></h2>
+        <p class="section-sub">Skills trade karo, money nahi! Teach Python → Learn Guitar. Credits system se fair
+          exchange guaranteed. 🔥</p>
+      </div>
+      <div class="ss-tabs-row">
+        <button class="ss-tab active" id="ssDiscoverTab" onclick="ssSwitchTab('discover')">🔍 Discover</button>
+        <button class="ss-tab" id="ssSwapTab" onclick="ssSwitchTab('swap')">🤝 My Swaps <span class="ss-notif"
+            id="ssNotifDot" style="display:none">●</span></button>
+        <button class="ss-tab" id="ssMeTab" onclick="ssSwitchTab('me')">👤 Profile</button>
+        <div class="ss-credit-pill">⭐ <span id="ssCreditNum">2</span> Credits</div>
+      </div>
+      <div id="ssDiscoverPanel">
+        <div class="ss-search-row">
+          <div class="bzr-search-wrap"><span>🔍</span><input id="ssSearch" class="bzr-search" type="text"
+              placeholder="Search by skill, name..." oninput="ssRenderFeed()" /></div>
+          <button class="ss-filter-btn active" onclick="ssSetFilter('all',this)">All</button>
+          <button class="ss-filter-btn" onclick="ssSetFilter('match',this)">🔥 Matches</button>
+          <button class="ss-filter-btn" onclick="ssSetFilter('expert',this)">🏆 Expert</button>
+        </div>
+        <div class="ss-feed-grid" id="ssFeedGrid"></div>
+        <div class="ss-empty" id="ssEmpty" style="display:none">
+          <div style="font-size:48px">🔭</div>
+          <p>No matches found – update your profile!</p>
+        </div>
+      </div>
+      <div id="ssSwapPanel" style="display:none">
+        <div class="ss-req-tabs">
+          <button class="ss-req-tab active" id="ssReqSent" onclick="ssReqTab('sent')">📤 Sent <span class="ss-req-count"
+              id="ssSentCount">0</span></button>
+          <button class="ss-req-tab" id="ssReqConn" onclick="ssReqTab('connected')">✅ Connected <span
+              class="ss-req-count" id="ssConnCount">0</span></button>
+        </div>
+        <div id="ssReqContent"></div>
+      </div>
+      <div id="ssMePanel" style="display:none">
+        <div class="ss-profile-wrap">
+          <div id="ssMeCard" class="ss-me-card"></div><button class="ss-edit-btn" onclick="ssOpenSetup()">✏️ Edit Skill
+            Profile</button>
+        </div>
+      </div>
+      <div class="ss-modal-overlay" id="ssSetupModal">
+        <div class="ss-modal-card" onclick="event.stopPropagation()">
+          <button class="ss-modal-close" onclick="ssCloseSetup()">✕</button>
+          <div class="ss-setup-head">
+            <div style="font-size:32px">⚡</div>
+            <h3>Setup Skill Profile</h3>
+            <p>What can you teach? What do you want to learn?</p>
+          </div>
+          <form class="ss-form" onsubmit="ssSaveProfile(event)">
+            <div class="bzr-form-row2">
+              <div class="bzr-fg"><label>👤 Your Name *</label><input type="text" id="ssName" class="bzr-input"
+                  placeholder="e.g. Rahul Sharma" required maxlength="30" /></div>
+              <div class="bzr-fg"><label>😊 Emoji</label>
+                <div class="ss-emoji-row" id="ssEmojiRow"><span class="ss-ep selected"
+                    onclick="ssPickEmoji(this)">😊</span><span class="ss-ep"
+                    onclick="ssPickEmoji(this)">👨‍💻</span><span class="ss-ep"
+                    onclick="ssPickEmoji(this)">👩‍💻</span><span class="ss-ep"
+                    onclick="ssPickEmoji(this)">🎸</span><span class="ss-ep" onclick="ssPickEmoji(this)">🎨</span><span
+                    class="ss-ep" onclick="ssPickEmoji(this)">🔬</span><span class="ss-ep"
+                    onclick="ssPickEmoji(this)">🎤</span><span class="ss-ep" onclick="ssPickEmoji(this)">🏋️</span>
+                </div>
+              </div>
+            </div>
+            <div class="bzr-form-row2">
+              <div class="bzr-fg"><label>🎓 I Can Teach *</label><input type="text" id="ssTeach" class="bzr-input"
+                  placeholder="e.g. Python, Guitar" required maxlength="40" /></div>
+              <div class="bzr-fg"><label>💡 I Want to Learn *</label><input type="text" id="ssLearn" class="bzr-input"
+                  placeholder="e.g. UI/UX, Spanish" required maxlength="40" /></div>
+            </div>
+            <div class="bzr-fg"><label>📊 Level</label>
+              <div class="ss-level-row"><button type="button" class="ss-level-btn"
+                  onclick="ssPickLevel('Novice',this)">🌱 Novice</button><button type="button"
+                  class="ss-level-btn active" onclick="ssPickLevel('Intermediate',this)">⚡ Intermediate</button><button
+                  type="button" class="ss-level-btn" onclick="ssPickLevel('Expert',this)">🏆 Expert</button></div>
+            </div>
+            <div class="bzr-fg"><label>📝 About Me</label><textarea id="ssBio" class="bzr-input bzr-textarea"
+                placeholder="Your background, teaching style..." maxlength="180"></textarea></div>
+            <div class="bzr-form-row2">
+              <div class="bzr-fg"><label>🔗 Portfolio/GitHub</label><input type="url" id="ssPortfolio" class="bzr-input"
+                  placeholder="https://github.com/you" /></div>
+              <div class="bzr-fg"><label>🕐 Availability</label><input type="text" id="ssAvail" class="bzr-input"
+                  placeholder="Weekends 4PM-6PM" /></div>
+            </div>
+            <div class="bzr-fg" style="display:flex;align-items:center;gap:12px;padding:8px 0"><label
+                class="ss-toggle-label"><input type="checkbox" id="ssAvailToggle" checked /><span
+                  class="ss-toggle-sl"></span></label><span id="ssAvailText"
+                style="font-size:14px;font-weight:600">Available for Swaps</span></div>
+            <button type="submit" class="bzr-post-btn ss-submit-btn">⚡ Save &amp; Start Swapping!</button>
+          </form>
+        </div>
+      </div>
+      <div class="bzr-modal-overlay" id="ssDetailModal" onclick="ssCloseDetail()">
+        <div class="bzr-modal-card" onclick="event.stopPropagation()"><button class="bzr-modal-close"
+            onclick="ssCloseDetail()">✕</button>
+          <div id="ssDetailContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIG HUB (COMING SOON) -->
+  <section class="module-section gighub-section" id="gighub">
+    <div class="section-container">
+      <div class="coming-soon-module gighub-cs">
+        <div class="cs-tag">MODULE 05</div>
+        <div class="cs-icon">🌟</div>
+        <h2>The <span class="gradient-text-orange">Gig Hub</span></h2>
+        <p>Badge earn karo → Gig unlock karo → Real experience + real paisa. Learn aur earn simultaneously.</p>
+        <div class="cs-features">
+          <div class="cs-feat"><span>🔗</span> Badge → Gig Smart Matching</div>
+          <div class="cs-feat"><span>💼</span> Mini Internship Listings</div>
+          <div class="cs-feat"><span>⭐</span> Portfolio Auto-Builder</div>
+          <div class="cs-feat"><span>💸</span> Direct Payment to Students</div>
+        </div>
+        <div class="notify-form">
+          <input type="email" id="notifyEmail4" placeholder="Enter email for early access..." />
+          <button class="btn-notify" onclick="handleNotify('notifyEmail4')">Notify Me 🔔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VARTALAAP – COMMUNITY CHAT MODULE -->
+  <section class="module-section vartalaap-section" id="community">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag"
+          style="color:#FF7722;background:rgba(255,119,34,.1);border-color:rgba(255,119,34,.3);">MODULE 06 – LIVE
+          🔥</span>
+        <h2 class="section-title">🗣️ <span
+            style="background:linear-gradient(135deg,#FF7722,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Vartalaap</span>
+        </h2>
+        <p class="section-sub">India ka apna real-time community space. Chaupal mein baat karo, Gupt-Goo se private chat
+          karo. 🙏</p>
+      </div>
+
+      <!-- JOIN SCREEN -->
+      <div id="vt-join-screen">
+        <span class="vt-brand-icon">🗣️</span>
+        <div class="vt-brand-name">वार्तालाप</div>
+        <div class="vt-brand-sub">Where conversations come alive.<br>Pick your alias and enter the Chaupal.</div>
+        <div class="vt-join-card">
+          <div class="vt-join-label">Your Alias / Nickname</div>
+          <input id="vt-alias-input" class="vt-alias-input" type="text" placeholder="e.g. TechGuru, Shadow, Arjun..."
+            maxlength="20" autocomplete="off" />
+          <button id="vt-join-btn" class="vt-join-btn">🚀 Join the Conversation</button>
+          <div class="vt-join-hint">This name is what others will see. You can be anyone! ✨</div>
+          <div class="vt-rules">
+            <div class="vt-rule"><span>✅</span> Be respectful. Real conversations happen here.</div>
+            <div class="vt-rule"><span>🔒</span> Private DMs are only visible to you and the recipient.</div>
+            <div class="vt-rule"><span>📜</span> Chat history is stored for 24 hours, then auto-cleared.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN CHAT SCREEN -->
+      <div id="vt-chat-screen" style="display:none;">
+
+        <!-- Header Bar -->
+        <div class="vt-header">
+          <div class="vt-header-left">
+            <div class="vt-header-icon">🗣️</div>
+            <div>
+              <div class="vt-header-name">Vartalaap</div>
+              <div class="vt-header-tag">Community Chat — 24h History</div>
+            </div>
+          </div>
+          <div class="vt-live-pill">
+            <div class="vt-live-dot"></div>
+            <span id="vt-live-count">1 online</span>
+          </div>
+          <div class="vt-my-alias" id="vt-my-alias-label">👤 You</div>
+          <button class="vt-leave-btn" onclick="vtLeave()">Leave 🚪</button>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="vt-tabs">
+          <button class="vt-tab active" id="vt-tab-chaupal" onclick="vtSwitchTab('vt-chaupal-panel', this)">🔥 Chaupal
+            (Public)</button>
+          <button class="vt-tab" id="vt-tab-dm" onclick="vtSwitchTab('vt-dm-panel', this)">💬 Gupt-Goo (Private)<div
+              class="vt-tab-badge" id="vt-dm-badge"></div></button>
+        </div>
+
+        <!-- CHAUPAL (Public Chat) -->
+        <div class="vt-panel active" id="vt-chaupal-panel">
+          <div class="vt-main-layout">
+            <!-- Chat Feed -->
+            <div class="vt-feed" style="position:relative;">
+              <div class="vt-messages" id="vt-pub-feed"></div>
+              <div class="vt-typing-bar" id="vt-pub-typing"></div>
+
+              <!-- Emoji Picker -->
+              <div class="vt-emoji-picker" id="vt-emoji-picker">
+                <button class="vt-ep-btn" onclick="vtPickEmoji('😄')">😄</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('🔥')">🔥</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('👏')">👏</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('💡')">💡</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('🚀')">🚀</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('❤️')">❤️</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('👍')">👍</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('😂')">😂</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('🤔')">🤔</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('💯')">💯</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('⚡')">⚡</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('🎯')">🎯</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('🙏')">🙏</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('😎')">😎</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('🏆')">🏆</button>
+                <button class="vt-ep-btn" onclick="vtPickEmoji('✨')">✨</button>
+              </div>
+
+              <div class="vt-input-row">
+                <button class="vt-emoji-btn" id="vt-emoji-btn" onclick="vtToggleEmoji()">😊</button>
+                <input class="vt-msg-input" id="vt-pub-input" type="text"
+                  placeholder="Type karo yahan... (Enter to send)" maxlength="500" autocomplete="off" />
+                <button class="vt-send-btn" id="vt-pub-send">➤</button>
+              </div>
+            </div>
+
+            <!-- Online Users Sidebar -->
+            <div class="vt-sidebar">
+              <div class="vt-sidebar-title">🟢 Online Now</div>
+              <div class="vt-users-list" id="vt-users-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GUPT-GOO (Private DMs) -->
+        <div class="vt-panel" id="vt-dm-panel">
+          <div class="vt-main-layout" style="grid-template-columns:180px 1fr;">
+            <!-- DM Thread List -->
+            <div class="vt-dm-list">
+              <div class="vt-dm-list-title">💬 Conversations</div>
+              <div class="vt-dm-threads" id="vt-dm-threads">
+                <div class="vt-no-dms">No conversations yet.<br>Click a user in Chaupal to start chatting! 💬</div>
+              </div>
+            </div>
+            <!-- DM Chat -->
+            <div class="vt-dm-chat">
+              <div id="vt-dm-header" class="vt-dm-header">
+                <div style="font-size:13px;color:var(--vt-muted);padding:8px;">← Select a conversation</div>
+              </div>
+              <div class="vt-messages" id="vt-dm-feed" style="flex:1;overflow-y:auto;">
+                <div
+                  style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px;text-align:center;font-size:13px;color:rgba(255,255,255,0.3);">
+                  🔒 Private chats are only visible to you and the recipient. Click any user in Chaupal to start
+                  chatting!
+                </div>
+              </div>
+              <div class="vt-typing-bar" id="vt-dm-typing"></div>
+              <div class="vt-input-row">
+                <input class="vt-msg-input" id="vt-dm-input" type="text" placeholder="Private message..."
+                  maxlength="500" autocomplete="off" />
+                <button class="vt-send-btn" id="vt-dm-send">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end chat-screen -->
+    </div>
+  </section>
+
+  <!-- REPORT MODAL -->
+  <div class="vt-report-modal" id="vt-report-modal" onclick="if(event.target===this)vtCloseReport()">
+    <div class="vt-report-card">
+      <div class="vt-report-title">🚩 Report User: <span id="vt-report-target" style="color:#FF7722;"></span></div>
+      <div class="vt-report-opts">
+        <button class="vt-report-opt" onclick="vtSubmitReport('Spam')">📢 Spam or self-promotion</button>
+        <button class="vt-report-opt" onclick="vtSubmitReport('Harassment')">😤 Harassment or bullying</button>
+        <button class="vt-report-opt" onclick="vtSubmitReport('Inappropriate content')">🔞 Inappropriate
+          content</button>
+        <button class="vt-report-opt" onclick="vtSubmitReport('Fake identity')">🎭 Fake / misleading identity</button>
+      </div>
+      <button class="vt-report-cancel" onclick="vtCloseReport()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo"><span class="logo-bracket">&lt;</span>GenZ Coded<span
+            class="logo-bracket">/&gt;</span></span>
+        <p>Coded for Your Ambition. Decoded for Your Success.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="X (Twitter)">𝕏</a>
+          <a href="https://www.linkedin.com/in/abhay-shekhawat-279160313" target="_blank" rel="noopener"
+            class="social-btn" title="LinkedIn">in</a>
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+          <a href="#" class="social-btn" title="YouTube">▶️</a>
+        </div>
+        <!-- CONTACT – left column -->
+        <div style="margin-top:22px;text-align:left;">
+          <h5
+            style="font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#8892A4;margin-bottom:12px;">
+            Contact</h5>
+          <p style="color:#8892A4;font-size:.85rem;margin:0 0 4px">Founder: <strong
+              style="color:#e4e8f0;white-space:nowrap;">Abhay Shekhawat</strong></p>
+          <a href="tel:+919057599277"
+            style="display:block;color:#8892A4;font-size:.83rem;text-decoration:none;margin-bottom:3px;">📞 +91 90575
+            99277</a>
+          <a href="mailto:abhayshekhawat57@gmail.com"
+            style="display:block;color:#8892A4;font-size:.83rem;text-decoration:none;margin-bottom:3px;">✉️
+            abhayshekhawat57@gmail.com</a>
+          <a href="https://www.linkedin.com/in/abhay-shekhawat-279160313" target="_blank" rel="noopener"
+            style="display:block;color:#8892A4;font-size:.83rem;text-decoration:none;margin-bottom:14px;">🔗 LinkedIn
+            Profile</a>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);margin-bottom:10px;"></div>
+          <p style="color:#8892A4;font-size:.85rem;margin:0 0 4px">Co-Founder: <strong
+              style="color:#e4e8f0;white-space:nowrap;">Nandini Ranawat</strong></p>
+          <a href="mailto:nandiniranawat2006@gmail.com"
+            style="display:block;color:#8892A4;font-size:.83rem;text-decoration:none;margin-bottom:3px;">✉️
+            nandiniranawat2006@gmail.com</a>
+          <a href="https://www.linkedin.com/in/nandini-ranawat-331381366" target="_blank" rel="noopener"
+            style="display:block;color:#8892A4;font-size:.83rem;text-decoration:none;margin-bottom:14px;">🔗 LinkedIn
+            Profile</a>
+
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col">
+          <h5>Modules</h5>
+          <a href="#architect">The Architect</a>
+          <a href="#junction">One-Shot Junction</a>
+          <a href="#arena">🔥 Agni Priksha</a>
+          <a href="#bazaar">The Bazaar</a>
+          <a href="#skillswap">SkillSwap</a>
+          <a href="#gighub">Gig Hub</a>
+          <a href="#community">Community</a>
+        </div>
+        <div class="fl-col">
+          <h5>Company</h5>
+          <a href="#">About Us</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Press Kit</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="fl-col">
+          <h5>For Students</h5>
+          <a href="#">Class 8-10</a>
+          <a href="#">Class 11-12</a>
+          <a href="#">College Goers</a>
+          <a href="#">Job Seekers</a>
+          <a href="#">Community</a>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GenZ Coded. All rights reserved. Made with ❤️ for all the students by team AIRWAVE</p>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- OPPORTUNITY DETAIL MODAL -->
+  <div class="opp-modal-overlay" id="oppDetailModal" style="display:none;" onclick="if(event.target===this) oppCloseDetailModal();">
+    <div class="opp-modal-card" id="oppDetailContent">
+      <!-- Dynamically rendered detail view -->
+    </div>
+  </div>
+
+  <!-- OPPORTUNITY FILTER MODAL -->
+  <div class="opp-modal-overlay" id="oppFilterModal" style="display:none;" onclick="if(event.target===this) oppCloseFilterModal();">
+    <div class="opp-modal-card" style="max-width:480px;">
+      <div class="opp-modal-header">
+        <h3 style="font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:800;color:#f1f5f9;">⚙ Filter Opportunities</h3>
+        <button class="opp-modal-close-btn" onclick="oppCloseFilterModal()">✕</button>
+      </div>
+
+      <div class="ml-form-fg">
+        <label>Work Mode</label>
+        <select id="oppFilterWorkMode" class="ml-select">
+          <option value="All">All Modes</option>
+          <option value="Remote">Remote</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="On-site">On-site</option>
+        </select>
+      </div>
+
+      <div class="ml-form-fg">
+        <label>Compensation</label>
+        <select id="oppFilterComp" class="ml-select">
+          <option value="All">All</option>
+          <option value="Paid">Paid Only (Stipend / Cash Prize)</option>
+          <option value="Unpaid">Unpaid / Free</option>
+        </select>
+      </div>
+
+      <div class="ml-form-fg" style="display:flex;align-items:center;gap:10px;">
+        <input type="checkbox" id="oppFilterVerified" style="accent-color:#00f5ff;width:18px;height:18px;" />
+        <label for="oppFilterVerified" style="margin-bottom:0;cursor:pointer;color:#e4e8f0;font-size:0.88rem;">Show Verified Only (✓ Verified)</label>
+      </div>
+
+      <div class="opp-modal-actions-bar" style="margin-top:20px;">
+        <button class="ml-btn-back" style="flex:1;" onclick="oppClearFilters(); oppCloseFilterModal();">Reset</button>
+        <button class="ml-btn-primary" style="flex:1;" onclick="oppApplyFiltersFromModal()">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERA LAKSHYA WIZARD MODAL -->
+  <div class="opp-modal-overlay" id="mlWizardModal" style="display:none;" onclick="if(event.target===this) mlCloseWizardModal();">
+    <div class="opp-modal-card" id="mlWizardContent" style="max-width:540px;">
+      <!-- Dynamically rendered 5-step wizard -->
+    </div>
+  </div>
+
+  <!-- MERA LAKSHYA ROADMAP DASHBOARD MODAL -->
+  <div class="opp-modal-overlay" id="mlRoadmapModal" style="display:none;" onclick="if(event.target===this) mlCloseRoadmapModal();">
+    <div class="opp-modal-card" id="mlRoadmapContent" style="max-width:820px;">
+      <!-- Dynamically rendered roadmap dashboard -->
+    </div>
+  </div>
+  <!-- Supabase & Auth -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+
+  <script src="app.js"></script>
+  <script src="inapp_agnipariksha.js"></script>
+  <script src="inapp_bazaar.js"></script>
+  <script src="inapp_skillswap.js"></script>
+  <script src="inapp_roadmap.js"></script>
+  <script src="vartalaap.js"></script>
+  <script src="inapp_junction.js"></script>
+  <script src="inapp_progress.js"></script>
+  <script src="inapp_opportunities.js"></script>
+  <script src="inapp_meralakshya.js"></script>
+  <script src="inapp_lakshya.js"></script>
+  <script src="inapp_skillgap.js"></script>
+  
+  <script>
+    // Initialize Auth when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.initAuth) {
+        window.initAuth();
+      }
+    });
+
+    // Listen for Auth State Changes to update UI
+    window.addEventListener('genz:auth-state-changed', (e) => {
+      const { session, user } = e.detail;
+      const loginBlock = document.getElementById('navAuthLoginBlock');
+      const userBlock = document.getElementById('navAuthUserBlock');
+      const navUserAvatar = document.getElementById('navUserAvatar');
+      const navUserName = document.getElementById('navUserName');
+
+      if (session && user) {
+        if (loginBlock) loginBlock.style.display = 'none';
+        if (userBlock) userBlock.style.display = 'flex';
+        if (navUserAvatar) navUserAvatar.src = user.user_metadata?.avatar_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.email);
+        if (navUserName) navUserName.textContent = user.user_metadata?.full_name || user.email.split('@')[0];
+      } else {
+        if (loginBlock) loginBlock.style.display = 'block';
+        if (userBlock) userBlock.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bazaar — Buy & Sell Books & Notes Near You</title>
+  <meta name="description" content="The Bazaar — India's smartest local marketplace to buy and sell books, notes, and study material. Connect via WhatsApp instantly!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="bazaar.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="brand-icon">🛒</span>
+      <span class="brand-name">The <span class="orange">Bazaar</span></span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tabBuyBtn" onclick="switchTab('buy')">🛍️ Buy</button>
+      <button class="nav-tab" id="tabSellBtn" onclick="switchTab('sell')">📦 Sell</button>
+    </div>
+    <div class="nav-right">
+      <span class="listing-count" id="listingCount">0 listings</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🇮🇳 Made for Indian Students</div>
+    <h1 class="hero-title">Buy &amp; Sell Books<br /><span class="orange-gradient">Near You. Instantly.</span></h1>
+    <p class="hero-sub">Connect directly via WhatsApp. No middlemen. No commission. Just students helping students. 📚</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="switchTab('sell')">📤 Post Your Book</button>
+      <button class="btn-secondary" onclick="switchTab('buy')">🔍 Browse Listings</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hnum" id="statListings">0</span><span class="hlabel">Listings</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hnum">100%</span><span class="hlabel">Free</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hnum">WhatsApp</span><span class="hlabel">Direct Connect</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-card fc1">📗 Engineering Maths<br /><span>₹120 · Near You</span></div>
+    <div class="floating-card fc2">📘 UPSC Notes 2024<br /><span>₹200 · 0.5 km</span></div>
+    <div class="floating-card fc3">📙 Physics Wallah Notes<br /><span>₹80 · 1.2 km</span></div>
+  </div>
+</section>
+
+<!-- ===== SAFETY BANNER ===== -->
+<div class="safety-banner">
+  🛡️ <strong>Safety Tip:</strong> Always meet in public places (college canteen, library) for exchange. Never share OTP or UPI PIN.
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<main class="app-main" id="appMain">
+
+  <!-- ===== BUY SECTION ===== -->
+  <section class="section buy-section" id="buySection">
+
+    <!-- Search + Filter Bar -->
+    <div class="search-filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by title, subject, author..." oninput="filterListings()" />
+      </div>
+      <div class="filter-row">
+        <select id="filterCategory" class="filter-select" onchange="filterListings()">
+          <option value="">All Categories</option>
+          <option value="Engineering">📐 Engineering</option>
+          <option value="UPSC">🏛️ UPSC / Govt Exam</option>
+          <option value="Medical">🩺 Medical / NEET</option>
+          <option value="Novels">📖 Novels / Fiction</option>
+          <option value="Handwritten Notes">✍️ Handwritten Notes</option>
+          <option value="Digital Notes">💻 Digital Notes (PDF)</option>
+          <option value="School">🏫 School Books</option>
+          <option value="Other">📦 Other</option>
+        </select>
+        <select id="filterCondition" class="filter-select" onchange="filterListings()">
+          <option value="">Any Condition</option>
+          <option value="New">✨ New</option>
+          <option value="Like New">👌 Like New</option>
+          <option value="Good">👍 Good</option>
+          <option value="Used">📚 Used</option>
+        </select>
+        <select id="filterSort" class="filter-select" onchange="filterListings()">
+          <option value="newest">🕐 Newest First</option>
+          <option value="price-low">💰 Price: Low to High</option>
+          <option value="price-high">💸 Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Listings Grid -->
+    <div class="listings-grid" id="listingsGrid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-icon">📭</div>
+      <h3>No listings found!</h3>
+      <p>Be the first to list a book in your area.</p>
+      <button class="btn-primary" onclick="switchTab('sell')">📤 Post Now</button>
+    </div>
+  </section>
+
+  <!-- ===== SELL SECTION ===== -->
+  <section class="section sell-section" id="sellSection" style="display:none">
+    <div class="sell-container">
+      <div class="sell-header">
+        <h2 class="sell-title">📦 Post Your Book / Notes</h2>
+        <p class="sell-sub">Fill in the details and let buyers contact you directly on WhatsApp!</p>
+      </div>
+
+      <form class="sell-form" id="sellForm" onsubmit="postListing(event)">
+
+        <!-- Title -->
+        <div class="form-group">
+          <label class="form-label">📕 Book / Notes Title *</label>
+          <input type="text" id="bookTitle" class="form-input" placeholder="e.g. HC Verma Volume 1, Vision IAS Notes..." required maxlength="80" />
+        </div>
+
+        <!-- Category + Condition -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">🗂️ Category *</label>
+            <select id="category" class="form-input" required>
+              <option value="">Select Category</option>
+              <option value="Engineering">📐 Engineering</option>
+              <option value="UPSC">🏛️ UPSC / Govt Exam</option>
+              <option value="Medical">🩺 Medical / NEET</option>
+              <option value="Novels">📖 Novels / Fiction</option>
+              <option value="Handwritten Notes">✍️ Handwritten Notes</option>
+              <option value="Digital Notes">💻 Digital Notes (PDF)</option>
+              <option value="School">🏫 School Books</option>
+              <option value="Other">📦 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">📊 Condition *</label>
+            <select id="condition" class="form-input" required>
+              <option value="">Select Condition</option>
+              <option value="New">✨ New</option>
+              <option value="Like New">👌 Like New</option>
+              <option value="Good">👍 Good</option>
+              <option value="Used">📚 Used</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Price + Location -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">💰 Price (₹) *</label>
+            <input type="number" id="price" class="form-input" placeholder="e.g. 150" required min="1" max="99999" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">📍 Location / Area *</label>
+            <input type="text" id="location" class="form-input" placeholder="e.g. Lajpat Nagar, Delhi" required maxlength="50" />
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label">📝 Description</label>
+          <textarea id="description" class="form-input form-textarea" placeholder="Edition, author, any highlights or notes inside, reason for selling..." maxlength="300"></textarea>
+          <span class="char-count" id="charCount">0 / 300</span>
+        </div>
+
+        <!-- WhatsApp Number -->
+        <div class="form-group">
+          <label class="form-label">📱 Your WhatsApp Number *</label>
+          <div class="phone-wrap">
+            <span class="phone-prefix">🇮🇳 +91</span>
+            <input type="tel" id="whatsapp" class="form-input phone-input" placeholder="9876543210" required maxlength="10" pattern="[0-9]{10}" />
+          </div>
+          <span class="form-hint">Buyers will message you directly. Never shown publicly.</span>
+        </div>
+
+        <!-- Seller Name -->
+        <div class="form-group">
+          <label class="form-label">👤 Your Name *</label>
+          <input type="text" id="sellerName" class="form-input" placeholder="e.g. Rahul, Priya..." required maxlength="30" />
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label class="form-label">📷 Book Photo (Optional)</label>
+          <div class="upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
+            <div class="upload-inner" id="uploadInner">
+              <span class="upload-icon">📸</span>
+              <p>Click to upload photo</p>
+              <span class="upload-hint">JPG, PNG up to 5MB</span>
+            </div>
+            <img id="previewImg" class="preview-img" style="display:none" alt="Preview" />
+          </div>
+          <input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+        </div>
+
+        <button type="submit" class="btn-post" id="postBtn">
+          <span id="postBtnText">🚀 Post Listing</span>
+          <span id="postBtnLoader" style="display:none">⏳ Posting...</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p>🛒 <strong>The Bazaar</strong> — Students ke liye, students dwara. 100% Free. No commission. 💛</p>
+    <p class="footer-sub">Powered by WhatsApp Direct Connect | Made with ❤️ in India</p>
+  </div>
+</footer>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== LISTING DETAIL MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal-card" id="modalCard" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="bazaar.js"></script>
+</body>
+</html>
